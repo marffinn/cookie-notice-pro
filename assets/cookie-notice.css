@@ -1,5 +1,57 @@
-.cnp-banner[hidden],.cnp-preferences[hidden],.cnp-reopen[hidden]{display:none!important}
-.cnp-banner{position:fixed;z-index:999999;left:0;right:0;background:var(--cnp-bg,#fff);color:var(--cnp-text,#222);box-shadow:0 0 28px rgba(0,0,0,.18);padding:22px 26px;font:inherit;border:1px solid rgba(0,0,0,.1);box-sizing:border-box}
-.cnp-banner *{box-sizing:border-box}.cnp-banner.cnp-bottom{bottom:0}.cnp-banner.cnp-top{top:0}.cnp-banner.cnp-box{left:auto;right:22px;bottom:22px;top:auto;width:min(560px,calc(100% - 32px));border-radius:12px;padding:22px}.cnp-banner.cnp-box.cnp-top{top:22px;bottom:auto}
-.cnp-main{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}.cnp-copy{flex:1;min-width:0}.cnp-copy h2,.cnp-preferences h3{font-size:19px;line-height:1.3;margin:0 0 8px;color:inherit}.cnp-copy p{font-size:14px;line-height:1.55;margin:0}.cnp-privacy{color:var(--cnp-accent);text-decoration:underline}.cnp-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.cnp-btn{appearance:none;border:1px solid var(--cnp-accent);border-radius:5px;padding:11px 16px;font:inherit;font-size:13px;line-height:1.25;font-weight:600;cursor:pointer;transition:opacity .2s}.cnp-btn:hover{opacity:.84}.cnp-primary{background:var(--cnp-accent);color:#fff}.cnp-secondary{background:transparent;color:var(--cnp-accent)}.cnp-link{background:transparent;border-color:transparent;color:var(--cnp-text);text-decoration:underline;padding-left:8px;padding-right:8px}.cnp-preferences{max-width:1240px;margin:18px auto 0}.cnp-preferences h3{margin-bottom:12px}.cnp-category{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid rgba(0,0,0,.1);cursor:pointer}.cnp-category span{display:block}.cnp-category strong{display:block;font-size:14px}.cnp-category small{display:block;font-size:12px;opacity:.75;margin-top:3px}.cnp-category input{width:19px;height:19px;accent-color:var(--cnp-accent);flex:none}.cnp-preferences .cnp-actions{margin-top:12px}.cnp-reopen{position:fixed;z-index:999998;bottom:12px;left:12px;background:var(--cnp-accent);color:#fff;border:0;border-radius:4px;padding:9px 12px;font:inherit;font-size:12px;cursor:pointer;box-shadow:0 2px 8px #0003}.cnp-shortcode-trigger{cursor:pointer;border:1px solid var(--cnp-accent);background:transparent;color:var(--cnp-accent);padding:8px 12px;border-radius:4px;font:inherit}
-@media(max-width:760px){.cnp-banner{padding:18px}.cnp-main{display:block}.cnp-copy{margin-bottom:15px}.cnp-actions{display:grid;grid-template-columns:1fr 1fr}.cnp-btn{width:100%;min-height:42px}.cnp-link{grid-column:1/-1}.cnp-banner.cnp-box{left:10px;right:10px;bottom:10px;width:auto}.cnp-banner.cnp-box.cnp-top{top:10px;bottom:auto}}
+/* Cookie Notice Pro frontend. All UI styles are scoped to #cnp-root. */
+#cnp-root, #cnp-root *, #cnp-reopen, .cnp-shortcode-trigger { box-sizing:border-box; }
+#cnp-root[hidden], #cnp-root [hidden], #cnp-reopen[hidden] { display:none !important; }
+#cnp-root { position:fixed !important; inset:0 !important; z-index:2147483000 !important; display:flex !important; align-items:flex-end; justify-content:flex-end; padding:28px; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif !important; font-size:15px !important; line-height:1.5 !important; color:var(--cnp-panel-text,#202733) !important; isolation:isolate; }
+#cnp-root.cnp-position-bottom-left { justify-content:flex-start; }
+#cnp-root.cnp-position-center { align-items:center; justify-content:center; }
+#cnp-root .cnp-backdrop { position:absolute; inset:0; background:rgba(13,20,32,.46); backdrop-filter:blur(3px); animation:cnp-fade .2s ease both; }
+#cnp-root .cnp-dialog { position:relative; z-index:1; width:min(100%,560px) !important; max-width:560px !important; max-height:min( min(780px, calc(100dvh - 56px)), 92vh) !important; overflow:auto !important; margin:0 !important; padding:30px 32px 18px !important; border:1px solid rgba(18,30,48,.10) !important; border-radius:18px !important; background:var(--cnp-panel-bg,#fff) !important; color:var(--cnp-panel-text,#202733) !important; box-shadow:0 24px 80px rgba(10,20,35,.28) !important; text-align:left !important; font:inherit !important; animation:cnp-rise .24s cubic-bezier(.2,.8,.2,1) both; }
+#cnp-root .cnp-dialog * { max-width:none; font-family:inherit; letter-spacing:normal; text-transform:none; }
+#cnp-root .cnp-dialog-header { display:flex; align-items:center; justify-content:space-between; margin:0 0 20px; }
+#cnp-root .cnp-brand-mark { display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:12px; background:var(--cnp-accent,#d83b2d); color:#fff; font-size:20px; font-weight:800; }
+#cnp-root .cnp-close { width:34px; height:34px; border:0; border-radius:50%; background:rgba(120,130,145,.12); color:inherit; font-size:24px; line-height:1; cursor:pointer; }
+#cnp-root .cnp-eyebrow { display:block; margin:0 0 8px; color:var(--cnp-accent,#d83b2d); font-size:10px; font-weight:800; letter-spacing:.16em; line-height:1.4; }
+#cnp-root .cnp-dialog h2 { display:block; margin:0 0 10px !important; padding:0 !important; color:inherit !important; font-size:clamp(23px,3vw,29px) !important; font-weight:750 !important; line-height:1.16 !important; letter-spacing:-.035em !important; }
+#cnp-root .cnp-intro { display:block; margin:0 0 14px !important; padding:0 !important; color:inherit !important; font-size:14px !important; font-weight:400 !important; line-height:1.7 !important; opacity:.76; white-space:normal !important; overflow-wrap:break-word; }
+#cnp-root .cnp-privacy-link { display:inline-flex; gap:7px; align-items:center; margin:0 0 22px; color:var(--cnp-accent,#d83b2d) !important; font-size:13px; font-weight:700; text-decoration:underline; }
+#cnp-root .cnp-main-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0 0; }
+#cnp-root .cnp-button { display:inline-flex !important; align-items:center; justify-content:center; min-height:46px !important; width:100% !important; margin:0 !important; padding:12px 15px !important; border:1px solid transparent !important; border-radius:8px !important; box-shadow:none !important; font-family:inherit !important; font-size:13px !important; font-weight:700 !important; line-height:1.25 !important; text-align:center !important; text-decoration:none !important; white-space:normal !important; cursor:pointer; transition:background .16s ease,border-color .16s ease,transform .16s ease; }
+#cnp-root .cnp-button:hover { transform:translateY(-1px); }
+#cnp-root .cnp-button-primary { background:var(--cnp-accent,#d83b2d) !important; border-color:var(--cnp-accent,#d83b2d) !important; color:#fff !important; }
+#cnp-root .cnp-button-outline { background:transparent !important; border-color:rgba(90,100,115,.32) !important; color:inherit !important; }
+#cnp-root .cnp-button-quiet { grid-column:1 / -1; min-height:38px !important; background:transparent !important; border-color:transparent !important; color:inherit !important; opacity:.78; }
+#cnp-root .cnp-footnote { margin:17px 0 0 !important; padding:0 !important; color:inherit !important; font-size:11px !important; line-height:1.5 !important; opacity:.52; }
+#cnp-root .cnp-dialog-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:22px 0 0; padding:14px 0 0; border-top:1px solid rgba(120,130,145,.18); color:inherit; font-size:9px; font-weight:700; letter-spacing:.12em; opacity:.58; }
+#cnp-root .cnp-dialog-footer b { color:var(--cnp-accent,#d83b2d); }
+#cnp-root .cnp-dialog-footer a { color:inherit; font-size:11px; font-weight:600; letter-spacing:0; text-decoration:underline; }
+#cnp-root .cnp-preferences-view .cnp-intro { margin-bottom:18px !important; }
+#cnp-root .cnp-category-list { border-top:1px solid rgba(120,130,145,.2); }
+#cnp-root .cnp-category-row { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:18px !important; width:100% !important; margin:0 !important; padding:15px 0 !important; border-bottom:1px solid rgba(120,130,145,.2); cursor:pointer; }
+#cnp-root .cnp-category-copy { display:block; flex:1 1 auto; min-width:0; }
+#cnp-root .cnp-category-copy strong { display:block; margin:0 0 3px; color:inherit; font-size:13px; font-weight:750; line-height:1.4; }
+#cnp-root .cnp-category-copy small { display:block; color:inherit; font-size:11px; font-weight:400; line-height:1.5; opacity:.65; }
+#cnp-root .cnp-toggle { position:relative; display:block; flex:0 0 42px; width:42px; height:24px; }
+#cnp-root .cnp-toggle input { position:absolute; width:1px !important; height:1px !important; opacity:0; }
+#cnp-root .cnp-toggle i { position:absolute; inset:0; border-radius:20px; background:#c7cbd1; transition:background .18s ease; }
+#cnp-root .cnp-toggle i:after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:transform .18s ease; }
+#cnp-root .cnp-toggle input:checked + i { background:var(--cnp-accent,#d83b2d); }
+#cnp-root .cnp-toggle input:checked + i:after { transform:translateX(18px); }
+#cnp-root .cnp-toggle input:disabled + i { opacity:.65; cursor:not-allowed; }
+#cnp-root .cnp-preference-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0 0; }
+#cnp-root .cnp-preference-actions .cnp-button-quiet { grid-column:auto; border-color:rgba(90,100,115,.25) !important; }
+#cnp-reopen { position:fixed !important; z-index:2147482999 !important; right:20px !important; bottom:20px !important; display:inline-flex; align-items:center; justify-content:center; min-height:42px; max-width:calc(100vw - 40px); margin:0 !important; padding:11px 16px !important; border:0 !important; border-radius:999px !important; background:var(--cnp-accent,#d83b2d) !important; color:#fff !important; box-shadow:0 5px 22px rgba(0,0,0,.2) !important; font:700 12px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif !important; cursor:pointer; }
+.cnp-shortcode-trigger { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:9px 15px; border:1px solid var(--cnp-accent,#d83b2d); border-radius:7px; background:transparent; color:var(--cnp-accent,#d83b2d); font:600 13px/1.2 inherit; cursor:pointer; }
+#cnp-root.cnp-theme-dark .cnp-dialog { background:#1c2430 !important; color:#f4f6f8 !important; border-color:rgba(255,255,255,.1) !important; }
+#cnp-root.cnp-theme-minimal .cnp-dialog { box-shadow:0 8px 36px rgba(10,20,35,.14) !important; border-radius:10px !important; }
+#cnp-root.cnp-theme-starfix .cnp-brand-mark { border-radius:4px; }
+@keyframes cnp-fade { from{opacity:0} to{opacity:1} }
+@keyframes cnp-rise { from{opacity:0;transform:translateY(12px) scale(.99)} to{opacity:1;transform:translateY(0) scale(1)} }
+@media(max-width:600px) {
+  #cnp-root { align-items:flex-end; justify-content:center; padding:12px !important; }
+  #cnp-root.cnp-position-center { align-items:center; }
+  #cnp-root .cnp-dialog { width:100% !important; max-width:100% !important; max-height:calc(100dvh - 24px) !important; padding:23px 20px 15px !important; border-radius:16px !important; }
+  #cnp-root .cnp-main-actions, #cnp-root .cnp-preference-actions { grid-template-columns:1fr; gap:8px; }
+  #cnp-root .cnp-button-quiet { grid-column:auto; }
+  #cnp-reopen { right:12px !important; bottom:12px !important; }
+}
+@media(prefers-reduced-motion:reduce) { #cnp-root *,#cnp-reopen { animation:none !important; transition:none !important; } }
