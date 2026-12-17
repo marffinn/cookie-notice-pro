@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cookie Notice Pro
  * Description: Professional, responsive cookie consent manager with category preferences and consent-aware script activation.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: Custom
  * Text Domain: cookie-notice-pro
  * Requires at least: 6.0
@@ -12,7 +12,7 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class CNP_Cookie_Notice {
-    const VERSION = '2.0.0';
+    const VERSION = '2.1.0';
     const OPTION = 'cnp_options';
     const COOKIE = 'cnp_consent';
 
@@ -210,7 +210,12 @@ final class CNP_Cookie_Notice {
                 <div class="cnp-dialog-footer"><span>COOKIE NOTICE <b>PRO</b></span><?php if ($o['privacy_url']): ?><a href="<?php echo esc_url($o['privacy_url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($o['privacy_text']); ?></a><?php endif; ?></div>
             </section>
         </div>
-        <?php if ($o['show_reopen']): ?><button type="button" id="cnp-reopen" class="cnp-reopen" hidden><?php echo esc_html($o['reopen_text']); ?></button><?php endif; ?>
+        <?php if ($o['show_reopen']): ?>
+            <button type="button" id="cnp-reopen" class="cnp-reopen" aria-label="<?php echo esc_attr($o['reopen_text']); ?>" hidden>
+                <img class="cnp-reopen-icon" src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/biscuit-svgrepo-com.svg'); ?>" alt="" width="26" height="26" aria-hidden="true" focusable="false">
+                <span class="cnp-reopen-label" aria-hidden="true"><?php echo esc_html($o['reopen_text']); ?></span>
+            </button>
+        <?php endif; ?>
         <?php
     }
 
