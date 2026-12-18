@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cookie Notice Pro
  * Description: Professional, responsive cookie consent manager with category preferences and consent-aware script activation.
- * Version: 2.1.0
+ * Version: 2.1.1
  * Author: Custom
  * Text Domain: cookie-notice-pro
  * Requires at least: 6.0
@@ -12,7 +12,7 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class CNP_Cookie_Notice {
-    const VERSION = '2.1.0';
+    const VERSION = '2.1.1';
     const OPTION = 'cnp_options';
     const COOKIE = 'cnp_consent';
 
@@ -185,7 +185,7 @@ final class CNP_Cookie_Notice {
         <div id="cnp-root" class="cnp-root cnp-theme-<?php echo esc_attr($o['theme']); ?> cnp-position-<?php echo esc_attr($o['position']); ?>" data-cnp-root hidden>
             <div class="cnp-backdrop" data-cnp-action="backdrop"></div>
             <section id="cnp-banner" class="cnp-dialog" role="dialog" aria-modal="true" aria-labelledby="cnp-title" aria-describedby="cnp-message" tabindex="-1">
-                <div class="cnp-dialog-header"><span class="cnp-brand-mark" aria-hidden="true">✓</span><button type="button" class="cnp-close" data-cnp-action="close" aria-label="Zamknij ustawienia" hidden>×</button></div>
+                <div class="cnp-dialog-header"><span class="cnp-brand-mark" aria-hidden="true">✓</span><button type="button" class="cnp-close" data-cnp-action="close" aria-label="Zamknij ustawienia" title="Zamknij" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
                 <div class="cnp-main-view" data-cnp-view="main">
                     <span class="cnp-eyebrow">PRYWATNOŚĆ I PLIKI COOKIES</span>
                     <h2 id="cnp-title"><?php echo esc_html($o['title']); ?></h2>
